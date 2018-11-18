@@ -370,7 +370,7 @@ internal var _objectPointerLowSpareBitShift: UInt {
 }
 
 #if arch(i386) || arch(arm) || arch(powerpc64) || arch(powerpc64le) || arch(
-  s390x)
+  s390x) || arch(sparc) || arch(sparc64)
 @inlinable
 internal var _objectPointerIsObjCBit: UInt {
     @inline(__always) get { return 0x0000_0002 }

@@ -120,10 +120,10 @@ func _stdlib_atomicLoadARCRef(
 //===----------------------------------------------------------------------===//
 internal func _swift_stdlib_atomicLoadInt(
   object target: UnsafeMutablePointer<Int>) -> Int {
-#if arch(i386) || arch(arm)
+#if arch(i386) || arch(arm) || arch(sparc)
   let value = Builtin.atomicload_seqcst_Int32(target._rawValue)
   return Int(value)
-#elseif arch(x86_64) || arch(arm64) || arch(powerpc64) || arch(powerpc64le) || arch(s390x)
+#elseif arch(x86_64) || arch(arm64) || arch(powerpc64) || arch(powerpc64le) || arch(s390x) || arch(sparc64)
   let value = Builtin.atomicload_seqcst_Int64(target._rawValue)
   return Int(value)
 #endif
@@ -149,11 +149,11 @@ internal func _swift_stdlib_atomicFetchAddInt(
   object target: UnsafeMutablePointer<Int>,
   operand: Int) -> Int {
   let rawTarget = UnsafeMutableRawPointer(target)
-#if arch(i386) || arch(arm)
+#if arch(i386) || arch(arm) || arch(sparc)
   let value = _swift_stdlib_atomicFetchAddInt32(
     object: rawTarget.assumingMemoryBound(to: Int32.self),
     operand: Int32(operand))
-#elseif arch(x86_64) || arch(arm64) || arch(powerpc64) || arch(powerpc64le) || arch(s390x)
+#elseif arch(x86_64) || arch(arm64) || arch(powerpc64) || arch(powerpc64le) || arch(s390x) || arch(sparc64)
   let value = _swift_stdlib_atomicFetchAddInt64(
     object: rawTarget.assumingMemoryBound(to: Int64.self),
     operand: Int64(operand))

@@ -464,6 +464,12 @@ function set_build_options_for_host() {
                 linux-s390x)
                     SWIFT_HOST_VARIANT_ARCH="s390x"
                     ;;
+                linux-sparc)
+                    SWIFT_HOST_VARIANT_ARCH="sparc"
+                    ;;
+                linux-sparc64)
+                    SWIFT_HOST_VARIANT_ARCH="sparc64"
+                    ;;
                 esac
         ;;
         macosx-* | iphoneos-* | iphonesimulator-* | \

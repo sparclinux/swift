@@ -94,6 +94,14 @@ class WeakReferenceBits {
 #elif defined(__arm64__) || defined(__aarch64__) || defined(_M_ARM64)
     NativeMarkerMask  = SWIFT_ABI_ARM64_OBJC_WEAK_REFERENCE_MARKER_MASK,
     NativeMarkerValue = SWIFT_ABI_ARM64_OBJC_WEAK_REFERENCE_MARKER_VALUE
+#elif defined(__sparc__)
+#if defined(__arch64__)
+    NativeMarkerMask  = SWIFT_ABI_SPARC64_OBJC_WEAK_REFERENCE_MARKER_MASK,
+    NativeMarkerValue = SWIFT_ABI_SPARC64_OBJC_WEAK_REFERENCE_MARKER_VALUE
+#else
+    NativeMarkerMask  = SWIFT_ABI_SPARC_OBJC_WEAK_REFERENCE_MARKER_MASK,
+    NativeMarkerValue = SWIFT_ABI_SPARC_OBJC_WEAK_REFERENCE_MARKER_VALUE
+#endif
 #else
     #error unknown architecture
 #endif

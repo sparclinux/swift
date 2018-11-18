@@ -48,7 +48,9 @@ static const StringRef SupportedConditionalCompilationArches[] = {
   "x86_64",
   "powerpc64",
   "powerpc64le",
-  "s390x"
+  "s390x",
+  "sparc",
+  "sparc64"
 };
 
 static const StringRef SupportedConditionalCompilationEndianness[] = {
@@ -220,6 +222,12 @@ std::pair<bool, bool> LangOptions::setTarget(llvm::Triple triple) {
     break;
   case llvm::Triple::ArchType::systemz:
     addPlatformConditionValue(PlatformConditionKind::Arch, "s390x");
+    break;
+  case llvm::Triple::ArchType::sparc:
+    addPlatformConditionValue(PlatformConditionKind::Arch, "sparc");
+    break;
+  case llvm::Triple::ArchType::sparcv9:
+    addPlatformConditionValue(PlatformConditionKind::Arch, "sparc64");
     break;
   default:
     UnsupportedArch = true;

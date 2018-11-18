@@ -129,6 +129,24 @@ static void configurePowerPC64(IRGenModule &IGM, const llvm::Triple &triple,
             SWIFT_ABI_POWERPC64_SWIFT_SPARE_BITS_MASK);
 }
 
+/// Configures target-specific information for 32-bit SPARC platforms.
+static void configureSparc(IRGenModule &IGM, const llvm::Triple &triple,
+                           SwiftTargetInfo &target) {
+  setToMask(target.PointerSpareBits, 32,
+            SWIFT_ABI_SPARC_SWIFT_SPARE_BITS_MASK);
+
+  setToMask(target.IsObjCPointerBit, 32, SWIFT_ABI_SPARC_IS_OBJC_BIT);
+}
+
+/// Configures target-specific information for 64-bit SPARC platforms.
+static void configureSparcV9(IRGenModule &IGM, const llvm::Triple &triple,
+                             SwiftTargetInfo &target) {
+  setToMask(target.PointerSpareBits, 64,
+            SWIFT_ABI_SPARC64_SWIFT_SPARE_BITS_MASK);
+
+  setToMask(target.IsObjCPointerBit, 64, SWIFT_ABI_SPARC64_IS_OBJC_BIT);
+}
+
 /// Configures target-specific information for SystemZ platforms.
 static void configureSystemZ(IRGenModule &IGM, const llvm::Triple &triple,
                              SwiftTargetInfo &target) {
@@ -187,6 +205,14 @@ SwiftTargetInfo SwiftTargetInfo::get(IRGenModule &IGM) {
   case llvm::Triple::ppc64:
   case llvm::Triple::ppc64le:
     configurePowerPC64(IGM, triple, target);
+    break;
+
+  case llvm::Triple::sparc:
+    configureSparc(IGM, triple, target);
+    break;
+
+  case llvm::Triple::sparcv9:
+    configureSparcV9(IGM, triple, target);
     break;
 
   case llvm::Triple::systemz:

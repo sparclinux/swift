@@ -119,7 +119,9 @@ class StdlibDeploymentTarget(object):
         "aarch64",
         "powerpc64",
         "powerpc64le",
-        "s390x"])
+        "s390x",
+        "sparc",
+        "sparc64"])
 
     FreeBSD = Platform("freebsd", archs=["x86_64"])
 
@@ -177,6 +179,10 @@ class StdlibDeploymentTarget(object):
                 return StdlibDeploymentTarget.Linux.powerpc64le
             elif machine == 's390x':
                 return StdlibDeploymentTarget.Linux.s390x
+            elif machine == 'sparc':
+                return StdlibDeploymentTarget.Linux.sparc
+            elif machine == 'sparc64':
+                return StdlibDeploymentTarget.Linux.sparc64
 
         elif system == 'Darwin':
             if machine == 'x86_64':
